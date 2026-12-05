@@ -196,6 +196,18 @@ The unit tests cover pcap round trips (chunked streaming, VLAN tags, snap length
 
 The browser tests run every feature end to end: every tool, a launched attack detected and explained, a host selected on the map, Rewind replaying an incident and scrubbing, the what-if lab, explain mode, a shared report link opening on its own, the command menu with the alert sound, the sample pcap, rule validation, the NSL-KDD coverage, reduced motion and phone width.
 
+## Limits
+
+- The detection numbers above come from simulated traffic with known attacks. They show the detectors catch those patterns, not how they behave on your network.
+- Slow and low attacks can stay under the thresholds. The What-if lab lets you see exactly where.
+- It reads headers and TLS handshake fingerprints, not encrypted content.
+- Capture mode needs Linux, `tcpdump` and raw-socket permission, and keeps 256 bytes of each packet.
+- With no `ADMIN_TOKEN` set, the attack, live-mode, threshold and rule routes are open. Alert triage and the live feed are never behind the token. See [SECURITY.md](SECURITY.md).
+
+## Why TypeScript
+
+The sensor in `packages/core` runs unchanged in the Node server and in a browser Web Worker, which is how the live demo works with no backend. One set of strict types covers packets, flows, alerts and detector settings across the parser, the API and the dashboard. The tradeoff is speed: it handles about 240,000 packets per second on one core, which is enough for an office link but not a data-centre tap.
+
 ## Responsible use
 
 Only monitor networks you own or are authorised to monitor. The attack simulator generates synthetic packets inside the app, and it never sends traffic to a real network.
